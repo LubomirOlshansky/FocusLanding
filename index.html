@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusRitual — A digital sanctuary</title>
+  <meta name="description" content="An ambient sound mixer and focus ritual for iPhone and Android. Nine living soundscapes, focus and sleep sessions, and nothing that competes for your attention." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="FocusRitual — A digital sanctuary" />
+  <meta property="og:description" content="An ambient sound mixer and focus ritual for iPhone and Android. Dim the world. Begin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="theme-color" content="#0c0e11" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23b7c8db' stroke-opacity='0.55' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23b7c8db' fill-opacity='0.65'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Drifting motes: the onboarding's particle field, behind everything -->
+  <canvas class="mote-field" id="mote-field" aria-hidden="true"></canvas>
+
+  <!-- Ceremonial arrival: fades away on load -->
+  <div class="arrival-veil" id="arrival-veil" aria-hidden="true"></div>
+
+  <!-- Depth vignette: deepens as you descend -->
+  <div class="depth-veil" aria-hidden="true"></div>
+
+  <!-- Film grain: the cinematic layer above everything -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ======= NAV ======= -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#top">
+        <span class="nav-orb" aria-hidden="true"></span>
+        FocusRitual
+      </a>
+      <div class="nav-links">
+        <a href="#sound">Sound</a>
+        <a href="#focus">Focus</a>
+        <a href="#protect">Protect</a>
+        <a href="#sleep">Sleep</a>
+        <a href="#philosophy">Philosophy</a>
+        <a class="nav-cta" href="#download">Get the app</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <header class="hero" id="top">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+
+    <div class="hero-orb" aria-hidden="true">
+      <div class="orb-ring orb-ring--outer"></div>
+      <div class="orb-ring orb-ring--mid"></div>
+      <div class="orb-glow"></div>
+      <div class="orb-timer" id="orb-timer">25:00</div>
+      <div class="orb-phase">FOCUS</div>
+    </div>
+
+    <div class="hero-content">
+      <p class="kicker reveal">A DIGITAL SANCTUARY</p>
+      <h1 class="hero-title reveal reveal-mist" data-delay="1">Dim the world.<br /><em>Begin.</em></h1>
+      <p class="hero-sub reveal" data-delay="2">
+        An ambient sound mixer and focus ritual for iPhone and Android.
+        Nine living soundscapes, sessions that breathe with you,
+        and nothing that competes for your attention.
+      </p>
+      <div class="hero-actions reveal" data-delay="3">
+        <a class="btn btn-primary" href="#download">START SESSION</a>
+        <a class="btn btn-ghost" href="#sound">EXPLORE</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint-line"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======= THREE STATES ======= -->
+    <section class="section states">
+      <div class="container">
+        <p class="section-label reveal">ONE APP · THREE STATES</p>
+        <h2 class="section-title reveal reveal-mist" data-delay="1">A room that changes<br />with your intention.</h2>
+
+        <div class="states-grid">
+          <article class="state-card reveal" data-delay="1">
+            <p class="state-num">01</p>
+            <h3 class="state-name">Ambient</h3>
+            <p class="state-desc">
+              The Mixer. Layer rain over fire over distant thunder.
+              Each sound has its own volume, and organic motion
+              lets the mix drift gently — like weather, not a loop.
+            </p>
+            <p class="state-tag">ALIVE · ATMOSPHERIC · EXPLORATORY</p>
+          </article>
+
+          <article class="state-card reveal" data-delay="2">
+            <p class="state-num">02</p>
+            <h3 class="state-name">Intention</h3>
+            <p class="state-desc">
+              Session setup. Choose focus or sleep, set your cycles,
+              protect your attention. A quiet moment of deciding
+              what the next hour is for.
+            </p>
+            <p class="state-tag">FOCUSED · DELIBERATE · CALM</p>
+          </article>
+
+          <article class="state-card reveal" data-delay="3">
+            <p class="state-num">03</p>
+            <h3 class="state-name">Ritual</h3>
+            <p class="state-desc">
+              The active session. A breathing orb keeps time while
+              the interface recedes to almost nothing. Just you,
+              the sound, and the slow pulse of the work.
+            </p>
+            <p class="state-tag">IMMERSIVE · MINIMAL · PROTECTED</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- waypoint -->
+    <div class="waypoint reveal" aria-hidden="true">
+      <span class="waypoint-line"></span>
+      <span class="waypoint-label">AMBIENT</span>
+    </div>
+
+    <!-- ======= SOUND / MIXER ======= -->
+    <section class="section feature" id="sound">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">THE MIXER</p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">Sound, layered<br />like weather.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            Nine ambient soundscapes — rain, forest, fire, wind, and more —
+            each with its own toggle and volume. Blend them until the room
+            sounds like the inside of your own head on a good day.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">Organic motion</span>
+              Volumes drift subtly over time, so the mix never feels frozen or mechanical.
+            </li>
+            <li>
+              <span class="feature-list-title">Saved mixes</span>
+              Capture a blend you love and return to it with one tap.
+            </li>
+            <li>
+              <span class="feature-list-title">Built for hours</span>
+              Gapless, battery-conscious playback that fades — never cuts.
+            </li>
+          </ul>
+        </div>
+        <div class="feature-shot reveal" data-delay="2">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="screenshots/mixer.jpg" alt="FocusRitual mixer screen with layered ambient sounds" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>mixer.jpg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- waypoint -->
+    <div class="waypoint reveal" aria-hidden="true">
+      <span class="waypoint-line"></span>
+      <span class="waypoint-label">INTENTION</span>
+    </div>
+
+    <!-- ======= FOCUS ======= -->
+    <section class="section feature feature--reverse" id="focus">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">FOCUS SESSIONS</p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">Focus,<br />as a ritual.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            Set your focus and break lengths, choose your cycles, and start.
+            The screen dims to a breathing orb and a quiet timer.
+            No dashboard. No graph waiting to judge you.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">Cycles that breathe</span>
+              Focus and break phases shift the light, the sound, and the pace of the orb.
+            </li>
+            <li>
+              <span class="feature-list-title">Strict mode</span>
+              For days when discipline needs a door that locks — ending early takes intention.
+            </li>
+            <li>
+              <span class="feature-list-title">Live Activity <span class="chip">iOS</span></span>
+              Your session lives on the Lock Screen and Dynamic Island — glance, don't unlock.
+            </li>
+          </ul>
+        </div>
+        <div class="feature-shots-pair reveal" data-delay="2">
+          <div class="phone phone--back">
+            <div class="phone-screen">
+              <img src="screenshots/focus-setup.png" alt="Focus session setup screen" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>focus-setup.png</div>
+            </div>
+          </div>
+          <div class="phone phone--front">
+            <div class="phone-screen">
+              <img src="screenshots/session.jpg" alt="Active focus session with breathing orb timer" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>session.jpg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= PROTECT FOCUS ======= -->
+    <section class="section feature" id="protect">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">PROTECT FOCUS <span class="chip">iOS</span></p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">The world<br />can wait.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            A session is a protected space. On iPhone, FocusRitual can hold
+            the door — choose the apps that usually pull you away, and
+            Screen Time keeps them quiet until your ritual ends.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">Choose what's silenced</span>
+              Pick the apps and categories to shield with Apple's native Screen Time picker.
+              Nothing is read, tracked, or sent anywhere.
+            </li>
+            <li>
+              <span class="feature-list-title">For the length of the ritual</span>
+              Shielding starts when your session starts and lifts the moment it ends —
+              no schedules to manage, no settings to forget.
+            </li>
+          </ul>
+          <p class="platform-note reveal" data-delay="3">
+            Protect Focus uses Apple Screen Time and requires iOS 18.
+            On Android, sessions stay immersive with full-screen focus and ambient audio.
+          </p>
+        </div>
+        <div class="feature-shot protect-shot reveal" data-delay="2">
+          <div class="shield-halo" aria-hidden="true">
+            <div class="shield-ring shield-ring--outer"></div>
+            <div class="shield-ring shield-ring--mid"></div>
+            <div class="shield-glow"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="screenshots/protect.png" alt="Protect Focus — 4 apps and 2 categories blocked during a session, with strict mode" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>protect.png</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- waypoint -->
+    <div class="waypoint reveal" aria-hidden="true">
+      <span class="waypoint-line"></span>
+      <span class="waypoint-label">REST</span>
+    </div>
+
+    <!-- ======= SLEEP ======= -->
+    <section class="section feature feature--reverse" id="sleep">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">SLEEP SESSIONS</p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">An ending<br />you won't notice.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            Sleep sessions fade the sound and the light together,
+            slower than you can perceive, until the room is dark
+            and you're already gone.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">The long fade</span>
+              Sound and orb dissolve over the length you choose — no abrupt stop, ever.
+            </li>
+            <li>
+              <span class="feature-list-title">Still here?</span>
+              Extend, restart, or end softly if you're awake when the fade completes.
+            </li>
+          </ul>
+        </div>
+        <div class="feature-shot reveal" data-delay="2">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="screenshots/sleep.jpg" alt="Sleep session with dimmed breathing orb" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>sleep.jpg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- waypoint -->
+    <div class="waypoint reveal" aria-hidden="true">
+      <span class="waypoint-line"></span>
+      <span class="waypoint-label">STILLNESS</span>
+    </div>
+
+    <!-- ======= PHILOSOPHY ======= -->
+    <section class="section philosophy" id="philosophy">
+      <div class="container philosophy-inner">
+        <p class="section-label reveal">PHILOSOPHY</p>
+        <h2 class="section-title reveal reveal-mist" data-delay="1">What we left out.</h2>
+        <div class="nevers reveal" data-delay="2">
+          <span>No streaks.</span>
+          <span>No points.</span>
+          <span>No badges.</span>
+          <span>No charts.</span>
+          <span>No confetti.</span>
+          <span>No red dots.</span>
+        </div>
+        <p class="philosophy-text reveal" data-delay="3">
+          Most focus apps gamify your attention because they want it for themselves.
+          FocusRitual is built like a quiet room — when your session ends,
+          it simply says <em>well&nbsp;done</em>, and gets out of the way.
+        </p>
+        <div class="phone phone--center reveal" data-delay="3">
+          <div class="phone-screen">
+            <img src="screenshots/complete.png" alt="Session complete screen — Well done" loading="lazy"
+                 onerror="this.closest('.phone-screen').classList.add('missing')" />
+            <div class="shot-placeholder"><span>SCREENSHOT</span>complete.png</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- waypoint -->
+    <div class="waypoint reveal" aria-hidden="true">
+      <span class="waypoint-line"></span>
+      <span class="waypoint-label">BEGIN</span>
+    </div>
+
+    <!-- ======= DOWNLOAD CTA ======= -->
+    <section class="section download" id="download">
+      <div class="download-orb" aria-hidden="true">
+        <div class="orb-ring orb-ring--outer"></div>
+        <div class="orb-glow"></div>
+      </div>
+      <div class="container download-inner">
+        <h2 class="download-title reveal reveal-mist">The room is ready.</h2>
+        <p class="download-sub reveal" data-delay="1">Free to begin. iPhone and Android.</p>
+
+        <div class="store-grid reveal" data-delay="2">
+          <a class="store-card" href="#" id="appstore-link">
+            <svg class="store-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.74-.93 1.75 0 2.24.93 3.77.9 1.56-.03 2.54-1.41 3.49-2.81 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.06-4.59zM14.17 4.06c.8-.97 1.34-2.31 1.19-3.66-1.15.05-2.55.77-3.37 1.74-.74.85-1.39 2.23-1.22 3.54 1.29.1 2.6-.65 3.4-1.62z" />
+            </svg>
+            <span class="store-card-text">
+              <span class="store-card-hint">DOWNLOAD ON THE</span>
+              <span class="store-card-name">App Store</span>
+            </span>
+            <span class="store-qr">
+              <img src="assets/qr-appstore.svg" alt="QR code linking to FocusRitual on the App Store" loading="lazy" />
+            </span>
+            <span class="store-card-meta">iOS 18 OR LATER</span>
+          </a>
+
+          <a class="store-card" href="#" id="googleplay-link">
+            <svg class="store-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 3.5 C4.2 3.7 4 4.05 4 4.5 V19.5 C4 19.95 4.2 20.3 4.5 20.5 L12.8 12 Z" />
+              <path d="M4.5 3.5 L16.3 9.7 L12.8 12 Z" />
+              <path d="M4.5 20.5 L16.3 14.3 L12.8 12 Z" />
+              <path d="M16.3 9.7 L19.6 11.4 C20.2 11.7 20.2 12.3 19.6 12.6 L16.3 14.3 L12.8 12 Z" />
+            </svg>
+            <span class="store-card-text">
+              <span class="store-card-hint">GET IT ON</span>
+              <span class="store-card-name">Google Play</span>
+            </span>
+            <span class="store-qr">
+              <img src="assets/qr-googleplay.svg" alt="QR code linking to FocusRitual on Google Play" loading="lazy" />
+            </span>
+            <span class="store-card-meta">ANDROID 9 OR LATER</span>
+          </a>
+        </div>
+
+        <p class="download-note reveal" data-delay="3">Coming soon — store links go live at launch</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-logo">FocusRitual</p>
+      <p class="footer-copy">© 2026 FocusRitual · A digital sanctuary</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+/* ============================================================
+   FocusRitual landing — design tokens from the app's design system
+   Surfaces #0c0e11 → #2a3240 · single tint #b7c8db · opacity is the language
+
+   The page is one continuous descent: it darkens as you scroll —
+   ambient → intention → rest → stillness (near black) — then lifts
+   gently for the final "begin" moment, like the Session Complete dawn.
+   ============================================================ */
+
+:root {
+  /* Surface scale */
+  --surface: #0c0e11;
+  --surface-lowest: #000000;
+  --surface-low: #111418;
+  --surface-container: #161a1f;
+  --surface-high: #1b2027;
+  --surface-highest: #20262e;
+  --surface-bright: #2a3240;
+
+  /* Content */
+  --on-surface: #e0e6f1;
+  --on-surface-variant: #a5abb6;
+  --outline-variant: #424851;
+
+  /* The only tint */
+  --primary: #b7c8db;
+  --primary-rgb: 183, 200, 219;
+  --on-surface-rgb: 224, 230, 241;
+  --outline-rgb: 66, 72, 81;
+
+  /* Motion (from FocusRitualEasing) */
+  --ease-deep-out: cubic-bezier(0.16, 1.0, 0.30, 1.0);
+  --ease-atmospheric: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-ritual: cubic-bezier(0.22, 1.0, 0.36, 1.0);
+
+  /* Scroll depth (0 at top → 1 at the stillest point), set by script.js */
+  --depth: 0;
+
+  --container: 1080px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  /* One background for the whole ritual — no section seams */
+  background:
+    linear-gradient(
+      to bottom,
+      #0c0e11 0%,
+      #10141a 14%,
+      #0c0f13 34%,
+      #0a0c0f 52%,
+      #060709 68%,
+      #010102 80%,
+      #060809 88%,
+      #0d1014 100%
+    )
+    #0c0e11;
+  color: rgba(var(--on-surface-rgb), 0.82);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(var(--primary-rgb), 0.22);
+  color: var(--on-surface);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+em { font-style: normal; color: rgba(var(--primary-rgb), 0.85); }
+
+a { -webkit-tap-highlight-color: transparent; }
+
+/* ============================================================
+   Atmosphere layers (from the app's onboarding backdrop)
+   ============================================================ */
+
+/* Drifting motes — canvas sits behind all content, above the body gradient */
+.mote-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Film grain — the topmost cinematic layer, like FilmGrainOverlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+/* ============================================================
+   Arrival + depth veils
+   ============================================================ */
+
+/* Ceremonial arrival: the page emerges from black, like the app's onboarding */
+.arrival-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  pointer-events: none;
+  animation: arrivalFade 1.6s var(--ease-atmospheric) 0.15s forwards;
+}
+@keyframes arrivalFade {
+  from { opacity: 1; }
+  to   { opacity: 0; visibility: hidden; }
+}
+
+/* Depth vignette: the edges close in as you descend toward stillness */
+.depth-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 130% 100% at 50% 42%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.60) 100%
+  );
+  opacity: var(--depth);
+  transition: opacity 0.3s linear;
+}
+
+/* ============================================================
+   Scroll reveal
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-atmospheric),
+    transform 1.1s var(--ease-deep-out);
+}
+.reveal[data-delay="1"] { transition-delay: 0.10s; }
+.reveal[data-delay="2"] { transition-delay: 0.22s; }
+.reveal[data-delay="3"] { transition-delay: 0.34s; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Titles emerge from mist — the onboarding's soft-focus arrival */
+.reveal-mist {
+  filter: blur(8px);
+  transition:
+    opacity 0.9s var(--ease-atmospheric),
+    transform 1.1s var(--ease-deep-out),
+    filter 1.3s var(--ease-atmospheric);
+}
+.reveal-mist.is-visible { filter: blur(0); }
+
+/* ?noreveal debug hook — show everything instantly (screenshot tooling) */
+body.no-reveal .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .arrival-veil { display: none; }
+  .mote-field { display: none; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  transition: background 0.4s var(--ease-atmospheric), border-color 0.4s var(--ease-atmospheric);
+  border-bottom: 0.5px solid transparent;
+}
+.nav.is-scrolled {
+  background: rgba(8, 10, 12, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(var(--outline-rgb), 0.14);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--on-surface-rgb), 0.72);
+  text-decoration: none;
+}
+
+.nav-orb {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.65);
+  box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.45);
+  animation: navOrbBreath 3.5s var(--ease-atmospheric) infinite alternate;
+}
+@keyframes navOrbBreath {
+  from { opacity: 0.55; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.15); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links a {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--on-surface-rgb), 0.45);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-atmospheric);
+}
+.nav-links a:hover { color: rgba(var(--on-surface-rgb), 0.82); }
+
+.nav-cta {
+  padding: 8px 16px;
+  border: 0.5px solid rgba(var(--primary-rgb), 0.20);
+  border-radius: 16px;
+  background: rgba(var(--primary-rgb), 0.08);
+  color: rgba(var(--primary-rgb), 0.78) !important;
+  transition: background 0.3s var(--ease-atmospheric), border-color 0.3s var(--ease-atmospheric);
+}
+.nav-cta:hover {
+  background: rgba(var(--primary-rgb), 0.14);
+  border-color: rgba(var(--primary-rgb), 0.30);
+}
+
+@media (max-width: 800px) {
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 24px 80px;
+  overflow: hidden;
+}
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 30%, rgba(var(--primary-rgb), 0.055), transparent 65%);
+  pointer-events: none;
+}
+
+/* --- Breathing orb (AtmosphericField translation) --- */
+
+.hero-orb {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 0.5px solid var(--primary);
+}
+.orb-ring--outer {
+  width: 240px; height: 240px;
+  animation: breathOuter 8.4s var(--ease-atmospheric) infinite;
+}
+.orb-ring--mid {
+  width: 190px; height: 190px;
+  animation: breathMid 8.4s var(--ease-atmospheric) infinite;
+  animation-delay: -1.2s;
+}
+.orb-glow {
+  position: absolute;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.30), transparent 70%);
+  animation: breathGlow 8.4s var(--ease-atmospheric) infinite;
+  animation-delay: -0.6s;
+}
+
+@keyframes breathOuter {
+  0%, 100% { opacity: 0.10; transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(1.07); }
+}
+@keyframes breathMid {
+  0%, 100% { opacity: 0.07; transform: scale(1); }
+  50%      { opacity: 0.42; transform: scale(1.09); }
+}
+@keyframes breathGlow {
+  0%, 100% { opacity: 0.18; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.13); }
+}
+
+.orb-timer {
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--on-surface-rgb), 0.88);
+  line-height: 1;
+}
+
+.orb-phase {
+  position: absolute;
+  bottom: 56px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(var(--on-surface-rgb), 0.30);
+}
+
+/* --- Hero copy --- */
+
+.kicker {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(var(--on-surface-rgb), 0.35);
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: rgba(var(--on-surface-rgb), 0.92);
+  margin-bottom: 26px;
+}
+
+.hero-sub {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.55);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- Buttons (StartSessionButton spec: never white-filled) --- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 26px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition:
+    transform 0.15s var(--ease-ritual),
+    background 0.3s var(--ease-atmospheric),
+    border-color 0.3s var(--ease-atmospheric),
+    color 0.3s var(--ease-atmospheric);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: rgba(var(--primary-rgb), 0.10);
+  border: 0.5px solid rgba(var(--primary-rgb), 0.20);
+  color: rgba(var(--primary-rgb), 0.78);
+}
+.btn-primary:hover {
+  background: rgba(var(--primary-rgb), 0.16);
+  border-color: rgba(var(--primary-rgb), 0.32);
+  color: rgba(var(--primary-rgb), 0.95);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 0.5px solid rgba(var(--outline-rgb), 0.18);
+  color: rgba(var(--on-surface-rgb), 0.45);
+}
+.btn-ghost:hover {
+  border-color: rgba(var(--outline-rgb), 0.35);
+  color: rgba(var(--on-surface-rgb), 0.72);
+}
+
+/* --- Scroll hint --- */
+
+.scroll-hint {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.scroll-hint-line {
+  display: block;
+  width: 0.5px;
+  height: 44px;
+  background: linear-gradient(to bottom, transparent, rgba(var(--on-surface-rgb), 0.30));
+  animation: hintFade 3.5s var(--ease-atmospheric) infinite alternate;
+}
+@keyframes hintFade {
+  from { opacity: 0.3; transform: scaleY(0.85); transform-origin: top; }
+  to   { opacity: 1;   transform: scaleY(1);    transform-origin: top; }
+}
+
+/* ============================================================
+   Waypoints — phase markers between movements of the ritual
+   ============================================================ */
+
+.waypoint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.waypoint-line {
+  display: block;
+  width: 0.5px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(var(--on-surface-rgb), 0.22)
+  );
+}
+
+.waypoint-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: rgba(var(--on-surface-rgb), 0.26);
+}
+
+/* ============================================================
+   Sections — shared
+   ============================================================ */
+
+.section { padding: 96px 0; position: relative; }
+
+@media (max-width: 860px) {
+  .section { padding: 68px 0; }
+  .waypoint-line { height: 36px; }
+  .waypoint { gap: 11px; }
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(var(--primary-rgb), 0.50);
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: rgba(var(--on-surface-rgb), 0.90);
+  margin-bottom: 24px;
+}
+
+/* Small platform chip ("iOS") */
+.chip {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-left: 7px;
+  padding: 1px 8px 2px;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  border: 0.5px solid rgba(var(--primary-rgb), 0.25);
+  border-radius: 9px;
+  color: rgba(var(--primary-rgb), 0.60);
+}
+
+.platform-note {
+  margin-top: 30px;
+  max-width: 420px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(var(--on-surface-rgb), 0.35);
+}
+
+/* ============================================================
+   Three states
+   ============================================================ */
+
+.states .section-title { margin-bottom: 48px; }
+
+.states-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.state-card {
+  background: rgba(27, 32, 39, 0.55); /* surfaceContainerHigh */
+  border: 0.5px solid rgba(var(--outline-rgb), 0.12);
+  border-radius: 16px;
+  padding: 30px 26px 26px;
+  transition:
+    background 0.5s var(--ease-atmospheric),
+    border-color 0.5s var(--ease-atmospheric),
+    transform 0.5s var(--ease-deep-out);
+}
+.state-card:hover {
+  background: rgba(27, 32, 39, 0.85);
+  border-color: rgba(var(--primary-rgb), 0.14);
+  transform: translateY(-4px);
+}
+
+.state-num {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(var(--primary-rgb), 0.40);
+  margin-bottom: 38px;
+}
+
+.state-name {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(var(--on-surface-rgb), 0.85);
+  margin-bottom: 12px;
+}
+
+.state-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.50);
+  margin-bottom: 26px;
+}
+
+.state-tag {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(var(--on-surface-rgb), 0.25);
+}
+
+@media (max-width: 860px) {
+  .states-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Feature sections
+   ============================================================ */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.feature--reverse .feature-text { order: 2; }
+.feature--reverse .feature-shots-pair,
+.feature--reverse .feature-shot { order: 1; }
+
+.feature-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.55);
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.feature-list li {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.45);
+  padding-left: 22px;
+  position: relative;
+  max-width: 420px;
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.55);
+}
+.feature-list-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(var(--on-surface-rgb), 0.80);
+  margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .feature-grid { grid-template-columns: 1fr; gap: 44px; }
+  .feature--reverse .feature-text { order: 1; }
+  .feature--reverse .feature-shots-pair,
+  .feature--reverse .feature-shot { order: 2; }
+}
+
+/* ============================================================
+   Phone frames
+   ============================================================ */
+
+.phone {
+  width: min(290px, 78vw);
+  aspect-ratio: 9 / 19.5;
+  margin: 0 auto;
+  padding: 10px;
+  background: var(--surface-container);
+  border: 0.5px solid rgba(var(--outline-rgb), 0.22);
+  border-radius: 46px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(var(--primary-rgb), 0.04);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 37px;
+  overflow: hidden;
+  background: var(--surface-low);
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder shown until a real screenshot exists */
+.shot-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.40);
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 25%, rgba(var(--primary-rgb), 0.06), transparent 70%),
+    var(--surface-low);
+}
+.shot-placeholder span {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: rgba(var(--on-surface-rgb), 0.22);
+}
+.phone-screen.missing img { display: none; }
+.phone-screen.missing .shot-placeholder { display: flex; }
+
+/* Paired shots (focus section) */
+.feature-shots-pair {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 560px;
+}
+.feature-shots-pair .phone { width: min(250px, 60vw); margin: 0; }
+.phone--back {
+  position: absolute;
+  transform: translateX(-18%) scale(0.92);
+  opacity: 0.55;
+  filter: brightness(0.75);
+}
+.phone--front {
+  position: relative;
+  transform: translateX(16%);
+  z-index: 2;
+}
+
+.phone--center { margin-top: 40px; }
+
+@media (max-width: 500px) {
+  .phone--back { display: none; }
+  .phone--front { transform: none; }
+  .feature-shots-pair { min-height: auto; }
+}
+
+/* ============================================================
+   Protect Focus — phone with a guarded breathing halo behind it
+   ============================================================ */
+
+.protect-shot { position: relative; }
+.protect-shot .phone { position: relative; z-index: 2; }
+
+.shield-halo {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 560px; height: 560px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.shield-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 0.5px solid var(--primary);
+}
+.shield-ring--outer {
+  width: 560px; height: 560px;
+  animation: shieldBreathOuter 11s var(--ease-atmospheric) infinite;
+}
+.shield-ring--mid {
+  width: 440px; height: 440px;
+  animation: shieldBreathMid 11s var(--ease-atmospheric) infinite;
+  animation-delay: -1.6s;
+}
+.shield-glow {
+  position: absolute;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.10), transparent 70%);
+  animation: shieldBreathGlow 11s var(--ease-atmospheric) infinite;
+  animation-delay: -0.8s;
+}
+
+@media (max-width: 860px) {
+  .shield-halo { width: 420px; height: 420px; }
+  .shield-halo .shield-ring--outer { width: 420px; height: 420px; }
+  .shield-halo .shield-ring--mid { width: 340px; height: 340px; }
+  .shield-halo .shield-glow { width: 280px; height: 280px; }
+}
+
+/* Slower than the hero orb — a guarded, watchful breath */
+@keyframes shieldBreathOuter {
+  0%, 100% { opacity: 0.08; transform: scale(1); }
+  50%      { opacity: 0.40; transform: scale(1.05); }
+}
+@keyframes shieldBreathMid {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50%      { opacity: 0.30; transform: scale(1.07); }
+}
+@keyframes shieldBreathGlow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%      { opacity: 0.65; transform: scale(1.10); }
+}
+
+/* ============================================================
+   Philosophy — the stillest point of the descent
+   ============================================================ */
+
+.philosophy { text-align: center; }
+
+.philosophy-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nevers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 26px 0 36px;
+  max-width: 560px;
+}
+.nevers span {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(var(--on-surface-rgb), 0.38);
+  padding: 8px 18px;
+  border: 0.5px solid rgba(var(--outline-rgb), 0.16);
+  border-radius: 17px;
+  transition: color 0.4s var(--ease-atmospheric), border-color 0.4s var(--ease-atmospheric);
+}
+.nevers span:hover {
+  color: rgba(var(--on-surface-rgb), 0.70);
+  border-color: rgba(var(--primary-rgb), 0.22);
+}
+
+.philosophy-text {
+  max-width: 520px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.55);
+}
+
+/* ============================================================
+   Download — the dawn after the stillness
+   ============================================================ */
+
+.download {
+  position: relative;
+  text-align: center;
+  padding: 128px 0 116px;
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .download { padding: 96px 0 84px; }
+}
+
+.download-orb {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 640px; height: 640px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.download-orb .orb-ring--outer { width: 640px; height: 640px; }
+.download-orb .orb-glow {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.12), transparent 70%);
+}
+
+.download-inner { position: relative; z-index: 2; }
+
+.download-title {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: rgba(var(--on-surface-rgb), 0.92);
+  margin-bottom: 16px;
+}
+
+.download-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.45);
+  margin-bottom: 44px;
+}
+
+/* --- Store cards --- */
+
+.store-grid {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.store-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  padding: 28px 24px 20px;
+  background: rgba(27, 32, 39, 0.60); /* surfaceContainerHigh */
+  border: 0.5px solid rgba(var(--outline-rgb), 0.14);
+  border-radius: 20px;
+  text-decoration: none;
+  transition:
+    background 0.4s var(--ease-atmospheric),
+    border-color 0.4s var(--ease-atmospheric),
+    transform 0.4s var(--ease-deep-out);
+}
+.store-card:hover {
+  background: rgba(27, 32, 39, 0.88);
+  border-color: rgba(var(--primary-rgb), 0.20);
+  transform: translateY(-3px);
+}
+.store-card:active { transform: scale(0.97); }
+
+.store-glyph {
+  width: 26px;
+  height: 26px;
+  color: rgba(var(--on-surface-rgb), 0.62);
+  margin-bottom: 14px;
+}
+
+.store-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+.store-card-hint {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: rgba(var(--on-surface-rgb), 0.30);
+}
+.store-card-name {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: rgba(var(--on-surface-rgb), 0.85);
+}
+
+.store-qr {
+  display: block;
+  width: 104px;
+  height: 104px;
+  padding: 10px;
+  border: 0.5px solid rgba(var(--outline-rgb), 0.14);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.store-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.store-card-meta {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(var(--on-surface-rgb), 0.25);
+}
+
+/* Phones don't need QR codes — the store is one tap away */
+@media (max-width: 720px) {
+  .store-qr { display: none; }
+  .store-card { width: min(320px, 100%); padding: 24px 24px 18px; }
+}
+
+.download-note {
+  margin-top: 36px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--on-surface-rgb), 0.25);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.footer {
+  border-top: 0.5px solid rgba(var(--outline-rgb), 0.12);
+  padding: 38px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-logo {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--on-surface-rgb), 0.45);
+}
+
+.footer-copy {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(var(--on-surface-rgb), 0.25);
+}
