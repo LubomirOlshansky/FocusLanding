@@ -9,6 +9,23 @@ darkens as you scroll toward the philosophy section, then lifts again for the
 download moment. Sections are separated by phase waypoints
 (AMBIENT · INTENTION · REST · STILLNESS · BEGIN), not background bands.
 
+## The room
+
+The hero and the head-tracking section render the app's Space as live HTML —
+you at the centre, sounds on a circle, angle = direction, distance = presence.
+`initRooms()` in `script.js` borrows two behaviours from the product itself:
+placed sounds drift ±3° on their own 30–60s period (orbit flow), and each dot
+chases the yaw on its own ~210ms time constant, so a turning room lags into
+place like a constellation rather than a rigid plate. Screen angle = world
+angle + yaw, matching `SpaceGeometry` in the app.
+
+Markup is declarative — a `.room` with `data-room`, and one `.room-dot` per
+sound carrying `data-angle` (0° = in front of you, +90° = your right),
+`data-dist` (0–1, where 1 is the outer ring) and `data-vol` (drives size and
+brightness). Add `data-room-yaw="pointer"` to make a room turn against the
+pointer, standing in for AirPods; without it the room only drifts. Under
+`prefers-reduced-motion` the dots are placed once and the loop never starts.
+
 ## Preview locally
 
 ```bash

@@ -176,6 +176,8 @@ body.no-reveal .reveal {
   filter: none !important;
   transition: none !important;
 }
+/* ...including the 1.6s arrival fade, which a screenshot would otherwise catch */
+body.no-reveal .arrival-veil { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
@@ -293,18 +295,105 @@ body.no-reveal .reveal {
   pointer-events: none;
 }
 
-/* --- Breathing orb (AtmosphericField translation) --- */
+/* ============================================================
+   The room — the app's Space, translated to the page
 
-.hero-orb {
+   Same geometry as the product: you at the centre, sounds on a circle,
+   angle = direction, distance = presence. script.js moves the dots;
+   they are never rotated as a group, so labels stay upright — exactly
+   how the app renders a turning room.
+   ============================================================ */
+
+.room {
   position: relative;
-  width: 240px;
-  height: 240px;
-  margin-bottom: 56px;
+  width: min(320px, 78vw);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+.room--hero { margin-bottom: 56px; }
+
+.room--demo {
+  width: min(380px, 76vw);
+  margin: 0 auto;
+}
+
+.room-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 0.5px solid rgba(var(--on-surface-rgb), 0.07);
+}
+/* --outer is the unit circle the dots are placed on; --inner is 0.55 of it */
+.room-ring--outer { width: 88%; height: 88%; }
+.room-ring--inner { width: 48.4%; height: 48.4%; }
+
+/* You — the listener orb, breathing at the centre */
+.room-listener {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 96px; height: 96px;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
+.room-listener .orb-ring--outer { width: 96px; height: 96px; }
+.room-listener .orb-ring--mid   { width: 68px; height: 68px; }
+.room-listener .orb-glow        { width: 60px; height: 60px; }
+
+/* A placed sound. --dot / --dot-alpha come from its volume (script.js) */
+.room-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--dot, 12px);
+  height: var(--dot, 12px);
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), var(--dot-alpha, 0.75));
+  box-shadow: 0 0 16px rgba(var(--primary-rgb), calc(var(--dot-alpha, 0.75) * 0.55));
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.room-dot-label {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: rgba(var(--on-surface-rgb), 0.34);
+}
+
+.room-caption {
+  max-width: 320px;
+  margin: 30px auto 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(var(--on-surface-rgb), 0.32);
+}
+
+/* No pointer to move — say the thing the demo can't demonstrate */
+.room-caption-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .room-caption-pointer { display: none; }
+  .room-caption-touch { display: inline; }
+}
+
+@media (max-width: 500px) {
+  .room--hero { width: min(268px, 72vw); margin-bottom: 44px; }
+  .room-listener { width: 82px; height: 82px; }
+  .room-listener .orb-ring--outer { width: 82px; height: 82px; }
+  .room-listener .orb-ring--mid   { width: 58px; height: 58px; }
+  .room-listener .orb-glow        { width: 50px; height: 50px; }
+}
+
+/* --- Breathing orb (AtmosphericField translation) --- */
 
 .orb-ring {
   position: absolute;
@@ -340,24 +429,6 @@ body.no-reveal .reveal {
 @keyframes breathGlow {
   0%, 100% { opacity: 0.18; transform: scale(1); }
   50%      { opacity: 0.85; transform: scale(1.13); }
-}
-
-.orb-timer {
-  font-size: 52px;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: rgba(var(--on-surface-rgb), 0.88);
-  line-height: 1;
-}
-
-.orb-phase {
-  position: absolute;
-  bottom: 56px;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  color: rgba(var(--on-surface-rgb), 0.30);
 }
 
 /* --- Hero copy --- */

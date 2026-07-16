@@ -1,9 +1,10 @@
 # Screenshots
 
-All five shots are in place. The page references these exact filenames:
+All shots are in place. The page references these exact filenames:
 
 | File | Screen | Format |
 |------|--------|--------|
+| `space.png` | Current Mix → Space (the room) | PNG — flat dark UI |
 | `mixer.jpg` | Mixer (home) | JPEG — photographic forest background |
 | `focus-setup.png` | Focus Session setup | PNG — flat dark UI |
 | `session.jpg` | Active Session — Focus | JPEG — photographic background |

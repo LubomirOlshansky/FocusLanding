@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FocusRitual — A digital sanctuary</title>
-  <meta name="description" content="An ambient sound mixer and focus ritual for iPhone and Android. Nine living soundscapes, focus and sleep sessions, and nothing that competes for your attention." />
+  <meta name="description" content="A spatial ambient sound mixer and focus ritual for iPhone and Android. Place each sound around you, hear it from where you put it, and let the room hold still while you turn your head." />
 
   <!-- Open Graph -->
   <meta property="og:title" content="FocusRitual — A digital sanctuary" />
-  <meta property="og:description" content="An ambient sound mixer and focus ritual for iPhone and Android. Dim the world. Begin." />
+  <meta property="og:description" content="A spatial ambient mixer and focus ritual for iPhone and Android. Place each sound around you. Dim the world. Begin." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -44,6 +44,7 @@
         FocusRitual
       </a>
       <div class="nav-links">
+        <a href="#space">Space</a>
         <a href="#sound">Sound</a>
         <a href="#focus">Focus</a>
         <a href="#protect">Protect</a>
@@ -58,21 +59,27 @@
   <header class="hero" id="top">
     <div class="hero-atmosphere" aria-hidden="true"></div>
 
-    <div class="hero-orb" aria-hidden="true">
-      <div class="orb-ring orb-ring--outer"></div>
-      <div class="orb-ring orb-ring--mid"></div>
-      <div class="orb-glow"></div>
-      <div class="orb-timer" id="orb-timer">25:00</div>
-      <div class="orb-phase">FOCUS</div>
+    <div class="room room--hero" data-room aria-hidden="true">
+      <span class="room-ring room-ring--outer"></span>
+      <span class="room-ring room-ring--inner"></span>
+      <span class="room-listener">
+        <span class="orb-ring orb-ring--outer"></span>
+        <span class="orb-ring orb-ring--mid"></span>
+        <span class="orb-glow"></span>
+      </span>
+      <span class="room-dot" data-angle="-46" data-dist="0.58" data-vol="0.92"><span class="room-dot-label">Rain</span></span>
+      <span class="room-dot" data-angle="68"  data-dist="0.86" data-vol="0.50"><span class="room-dot-label">Thunder</span></span>
+      <span class="room-dot" data-angle="-116" data-dist="0.76" data-vol="0.38"><span class="room-dot-label">Wind</span></span>
+      <span class="room-dot" data-angle="150" data-dist="0.64" data-vol="0.62"><span class="room-dot-label">Night</span></span>
     </div>
 
     <div class="hero-content">
       <p class="kicker reveal">A DIGITAL SANCTUARY</p>
       <h1 class="hero-title reveal reveal-mist" data-delay="1">Dim the world.<br /><em>Begin.</em></h1>
       <p class="hero-sub reveal" data-delay="2">
-        An ambient sound mixer and focus ritual for iPhone and Android.
-        Nine living soundscapes, sessions that breathe with you,
-        and nothing that competes for your attention.
+        A spatial ambient mixer and focus ritual for iPhone and Android.
+        Place each sound where you want it — around you, not in front of you —
+        and let the room breathe while you work.
       </p>
       <div class="hero-actions reveal" data-delay="3">
         <a class="btn btn-primary" href="#download">START SESSION</a>
@@ -98,11 +105,11 @@
             <p class="state-num">01</p>
             <h3 class="state-name">Ambient</h3>
             <p class="state-desc">
-              The Mixer. Layer rain over fire over distant thunder.
-              Each sound has its own volume, and organic motion
-              lets the mix drift gently — like weather, not a loop.
+              The room. Rain close on your left, thunder far behind you,
+              fire at your feet. Place each sound where you want it, and
+              the mix drifts gently — like weather, not a loop.
             </p>
-            <p class="state-tag">ALIVE · ATMOSPHERIC · EXPLORATORY</p>
+            <p class="state-tag">SPATIAL · ATMOSPHERIC · ALIVE</p>
           </article>
 
           <article class="state-card reveal" data-delay="2">
@@ -136,16 +143,117 @@
       <span class="waypoint-label">AMBIENT</span>
     </div>
 
+    <!-- ======= SPACE / THE ROOM ======= -->
+    <section class="section feature" id="space">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">THE ROOM</p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">Sound, placed<br />around you.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            Every mix opens as a room with you at the centre. Tap a sound and it takes
+            a place in the circle; drag it anywhere. The angle is the direction you hear
+            it from, and the distance is how present it feels — so volume stops being
+            a slider and becomes somewhere to stand.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">Surround</span>
+              On iPhone with headphones, the room is rendered in true spatial audio —
+              put thunder behind you and it arrives from behind you. On speakers, and on
+              Android, it folds down to a natural stereo field. One switch turns it all off.
+            </li>
+            <li>
+              <span class="feature-list-title">Ten sounds that can move</span>
+              Rain, thunder, wind, night, stream, waves, birds, fire, café, singing bowls.
+              The three noise beds — white, pink, brown — stay everywhere at once,
+              because noise isn't a place.
+            </li>
+            <li>
+              <span class="feature-list-title">Nothing sits perfectly still</span>
+              Placed sounds drift a few degrees over minutes, shimmering faintly as they go.
+              You won't catch it happening. You'll just never hear a loop.
+            </li>
+            <li>
+              <span class="feature-list-title">Saved with the mix</span>
+              Arrangements are remembered. Reopen a mix and the room is as you left it.
+            </li>
+          </ul>
+        </div>
+        <div class="feature-shot reveal" data-delay="2">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="screenshots/space.png" alt="The Space room — wind, thunder and night placed around a listener at the centre" loading="lazy"
+                   onerror="this.closest('.phone-screen').classList.add('missing')" />
+              <div class="shot-placeholder"><span>SCREENSHOT</span>space.png</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= HEAD TRACKING ======= -->
+    <section class="section feature feature--reverse" id="head">
+      <div class="container feature-grid">
+        <div class="feature-text">
+          <p class="section-label reveal">HEAD TRACKING <span class="chip">AirPods</span></p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">Turn your head.<br />The room stays.</h2>
+          <p class="feature-desc reveal" data-delay="2">
+            With AirPods in, FocusRitual knows which way you're facing. Look left, and the
+            stream you put on your left is still on your left — the sounds hold their ground
+            while you move. You can watch it, too: the room turns on screen exactly as it
+            turns in your ears.
+          </p>
+          <ul class="feature-list reveal" data-delay="3">
+            <li>
+              <span class="feature-list-title">One button, never a nag</span>
+              Head tracking sits in the header of the room. Motion access is requested
+              at the moment you switch it on, and never before.
+            </li>
+            <li>
+              <span class="feature-list-title">It follows you home</span>
+              Settle into a new position and the room drifts back to centre over a few
+              seconds. Impatient? Press and hold the centre to recentre now.
+            </li>
+            <li>
+              <span class="feature-list-title">Off when you're falling asleep</span>
+              A head on a pillow shouldn't swirl the field — tracking stands down
+              for the length of the sleep fade.
+            </li>
+          </ul>
+        </div>
+        <div class="feature-shot reveal" data-delay="2">
+          <div class="room room--demo" data-room data-room-yaw="pointer" aria-hidden="true">
+            <span class="room-ring room-ring--outer"></span>
+            <span class="room-ring room-ring--inner"></span>
+            <span class="room-listener">
+              <span class="orb-ring orb-ring--outer"></span>
+              <span class="orb-ring orb-ring--mid"></span>
+              <span class="orb-glow"></span>
+            </span>
+            <span class="room-dot" data-angle="-72" data-dist="0.70" data-vol="0.85"><span class="room-dot-label">Stream</span></span>
+            <span class="room-dot" data-angle="42"  data-dist="0.82" data-vol="0.55"><span class="room-dot-label">Birds</span></span>
+            <span class="room-dot" data-angle="164" data-dist="0.60" data-vol="0.70"><span class="room-dot-label">Fire</span></span>
+          </div>
+          <p class="room-caption reveal" data-delay="3">
+            <span class="room-caption-pointer">Move your pointer — the room turns against you,
+              the way it does when you turn your head.</span>
+            <span class="room-caption-touch">The room turns against your head, so the sounds
+              stay exactly where you put them.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= SOUND / MIXER ======= -->
     <section class="section feature" id="sound">
       <div class="container feature-grid">
         <div class="feature-text">
-          <p class="section-label reveal">THE MIXER</p>
-          <h2 class="section-title reveal reveal-mist" data-delay="1">Sound, layered<br />like weather.</h2>
+          <p class="section-label reveal">THE SOUNDS</p>
+          <h2 class="section-title reveal reveal-mist" data-delay="1">Layered<br />like weather.</h2>
           <p class="feature-desc reveal" data-delay="2">
-            Nine ambient soundscapes — rain, forest, fire, wind, and more —
-            each with its own toggle and volume. Blend them until the room
-            sounds like the inside of your own head on a good day.
+            Thirteen ambient soundscapes, each with its own toggle and volume.
+            Blend them until the room sounds like the inside of your own head
+            on a good day — then step into Space and decide where each one stands.
           </p>
           <ul class="feature-list reveal" data-delay="3">
             <li>
@@ -154,7 +262,7 @@
             </li>
             <li>
               <span class="feature-list-title">Saved mixes</span>
-              Capture a blend you love and return to it with one tap.
+              Capture a blend you love — sounds, volumes and positions — and return to it with one tap.
             </li>
             <li>
               <span class="feature-list-title">Built for hours</span>
